@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff3f7">
+<title>For Chiuuu ♡</title>
+<style>
+:root{--pink:#f4a9c4;--rose:#b95f82;--cream:#fffaf5;--lav:#eee8ff;--ink:#573b4a;--muted:#927786}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(145deg,#fff8f7,#fff0f6 55%,#f7f1ff);color:var(--ink);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+button{font:inherit}
+#sprinkles{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.floaty{position:absolute;bottom:-40px;opacity:.65;animation:floatUp linear infinite;color:#e99ab8}
+@keyframes floatUp{to{transform:translateY(-115vh) rotate(35deg);opacity:0}}
+header{position:sticky;top:0;z-index:10;background:#fffaf2dd;backdrop-filter:blur(14px);border-bottom:1px solid #f2dce5}
+nav{max-width:1100px;margin:auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:1.2rem;color:var(--rose);font-weight:bold;white-space:nowrap}
+nav .links{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+nav button,.pill{border:1px solid #efd3df;background:#fff9fb;color:var(--rose);border-radius:999px;padding:8px 12px;cursor:pointer;transition:.25s}
+nav button:hover,.pill:hover{background:#fce3ed;transform:translateY(-2px)}
+main{position:relative;z-index:1;max-width:1000px;margin:auto;padding:28px 18px 80px}
+.page{display:none;min-height:70vh;animation:pageIn .65s ease both}
+.page.active{display:block}
+@keyframes pageIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hero{min-height:78vh;display:grid;place-items:center;text-align:center}
+.hero-card{max-width:760px;padding:clamp(28px,6vw,64px);border:1px solid #f2d7e2;border-radius:34px;background:#fffaf2d9;box-shadow:0 22px 70px #b96c8a18;position:relative;overflow:hidden}
+.hero-card:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:#f9dce8;filter:blur(3px);opacity:.45;top:-130px;right:-70px}
+.kicker{letter-spacing:.2em;text-transform:uppercase;font: .72rem Arial,sans-serif;color:var(--rose)}
+h1{font-size:clamp(3rem,10vw,6rem);line-height:.98;margin:18px 0;color:#a95376;font-weight:normal}
+h2{font-size:clamp(2rem,6vw,3.2rem);font-weight:normal;color:#a95376;margin:12px 0}
+h3{font-weight:normal;color:#a95376;font-size:1.45rem}
+p{font-size:1.08rem;line-height:1.8}
+.sub{color:var(--muted);max-width:590px;margin:18px auto 26px}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:24px}
+.primary{background:linear-gradient(120deg,#e99bb9,#c8799a);color:white;border:0;border-radius:999px;padding:13px 22px;cursor:pointer;box-shadow:0 8px 20px #ca799a33;transition:.25s}
+.primary:hover{transform:translateY(-3px);box-shadow:0 12px 25px #ca799a55}
+.ghost{background:#fff;border:1px solid #e9c9d7;color:#a95376;border-radius:999px;padding:12px 19px;cursor:pointer}
+.section-head{text-align:center;margin:22px 0 30px}
+.section-head p{color:var(--muted);margin:8px auto;max-width:600px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.note{background:#fffaf5;border:1px solid #f1dce4;border-radius:22px;padding:22px;box-shadow:0 10px 28px #8b526012;transition:transform .3s,box-shadow .3s;position:relative}
+.note:hover{transform:translateY(-5px) rotate(-.3deg);box-shadow:0 16px 34px #8b52601c}
+.note .num{font: .72rem Arial,sans-serif;letter-spacing:.15em;color:#c17b97}
+.note p{margin-bottom:0}
+.heart{color:#d77e9f}
+.letter{max-width:720px;margin:0 auto;background:#fffdf8;border:1px solid #f0dce2;border-radius:8px 28px 28px 28px;padding:clamp(24px,5vw,48px);box-shadow:0 18px 45px #8b526014;line-height:1.9}
+.letter p{white-space:pre-line}
+.envelope-wrap{text-align:center;margin:30px auto}
+.envelope{width:min(300px,80vw);height:190px;margin:20px auto;background:#f5c9d8;border-radius:12px;position:relative;cursor:pointer;box-shadow:0 12px 30px #9d5d7622;display:grid;place-items:center;transition:.4s}
+.envelope:before{content:"";position:absolute;inset:0;background:#f9dce6;clip-path:polygon(0 0,100% 0,50% 60%)}
+.envelope span{position:relative;z-index:1;font-size:2rem;color:#a95376;margin-top:40px}
+.envelope.open{transform:translateY(-6px) rotate(-1deg)}
+.hidden-letter{display:none;margin:18px auto;max-width:600px}
+.hidden-letter.show{display:block;animation:pageIn .7s ease both}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.photo-slot{aspect-ratio:4/5;border:2px dashed #e7b9cb;border-radius:22px;background:linear-gradient(145deg,#fff5f8,#f5efff);display:grid;place-items:center;text-align:center;padding:15px;color:#a96b84;overflow:hidden}
+.photo-slot img{width:100%;height:100%;object-fit:cover;border-radius:17px}
+.photo-slot small{display:block;color:#a98a99;line-height:1.5}
+input[type=file]{max-width:100%;font: .8rem Arial,sans-serif}
+.final-card{max-width:720px;margin:30px auto;text-align:center;padding:clamp(28px,6vw,60px);background:#fffaf3;border:1px solid #f1d8e2;border-radius:34px;box-shadow:0 20px 60px #ad67821a}
+.big-heart{font-size:3rem;display:inline-block;animation:heartbeat 1.6s infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+.answer{min-height:34px;color:#a95376;margin-top:18px}
+footer{text-align:center;color:#a98a99;font: .8rem Arial,sans-serif;padding:25px}
+@media(max-width:620px){nav{align-items:flex-start;flex-direction:column}.links{justify-content:flex-start!important}nav button{font-size:.78rem;padding:7px 10px}.page{min-height:68vh}}
+</style>
+</head>
+<body>
+<div id="sprinkles"></div>
+<header><nav>
+  <div class="brand">chiuuu <span class="heart">♡</span></div>
+  <div class="links" aria-label="Website pages">
+    <button onclick="showPage('home')">Home</button><button onclick="showPage('love')">Little things</button>
+    <button onclick="showPage('promises')">Promises</button><button onclick="showPage('thanks')">Thank you</button>
+    <button onclick="showPage('memories')">Memories</button><button onclick="showPage('feelings')">My feelings</button>
+    <button onclick="showPage('question')">One question</button>
+  </div>
+</nav></header>
+<main>
+<section id="home" class="page active hero">
+ <div class="hero-card">
+  <div class="kicker">a little corner of the internet, made for you</div>
+  <h1>For<br>Chiuuu<span class="heart">♡</span></h1>
+  <p class="sub">A collection of words I wanted you to have in one place — the little things, the big feelings, and everything in between.</p>
+  <div class="actions"><button class="primary" onclick="showPage('love')">Open your little world ✧</button></div>
+  <p style="font-size:.85rem;color:#b58a9d;margin-top:30px">made with care by Bokya</p>
+ </div>
+</section>
+
+<section id="love" class="page">
+ <div class="section-head"><div class="kicker">the little things</div><h2>What I love about you</h2><p>It's not just one thing. It's all the little details that make you, you.</p></div>
+ <div class="grid">
+  <article class="note"><div class="num">01 · YOUR HEART</div><p>I love you for being you. I don't need a particular reason to appreciate you.</p></article>
+  <article class="note"><div class="num">02 · THE LITTLE MOMENTS</div><p>I love your silly talks, random conversations and all those little things you probably don't even notice.</p></article>
+  <article class="note"><div class="num">03 · YOUR KINDNESS</div><p>I love how caring, kind and understanding you are.</p></article>
+  <article class="note"><div class="num">04 · OUR CONVERSATIONS</div><p>I could listen to you talk for hours and still never get bored.</p></article>
+  <article class="note"><div class="num">05 · YOUR SMILE</div><p>I love how your smile can instantly make my day better.</p></article>
+  <article class="note"><div class="num">06 · YOUR HAPPINESS</div><p>I absolutely love your smile, especially when you're genuinely happy. Seeing you smile is one of my favourite things in the world.</p></article>
+  <article class="note"><div class="num">07 · ALWAYS</div><p>And even if you don't, I'll never stop trying to make you smile and feel special.</p></article>
+ </div>
+ <div class="actions"><button class="primary" onclick="showPage('promises')">Next: my promises →</button></div>
+</section>
+
+<section id="promises" class="page">
+ <div class="section-head"><div class="kicker">words I want to stand by</div><h2>My promises</h2><p>Not promises of perfection — just honest efforts, care and respect.</p></div>
+ <div class="grid">
+  <article class="note"><div class="num">PROMISE 01</div><p>I promise I'll always listen to you, even when you don't know how to express your feelings.</p></article>
+  <article class="note"><div class="num">PROMISE 02</div><p>I promise I'll stand by you during your difficult days.</p></article>
+  <article class="note"><div class="num">PROMISE 03</div><p>I can't promise that I'll be perfect, but I can promise that I'll never stop trying to become a better person for us.</p></article>
+  <article class="note"><div class="num">PROMISE 04</div><p>I'll always work on myself and be more understanding. ❤️</p></article>
+  <article class="note"><div class="num">PROMISE 05</div><p>I'll do everything I can to see you happy.</p></article>
+  <article class="note"><div class="num">PROMISE 06</div><p>I'll never be the reason behind your sadness. I'll always do my best to keep you happy. ❤️</p></article>
+  <article class="note"><div class="num">PROMISE 07</div><p>If you ever choose to be mine, I promise I'll move heaven and earth to make you happy. I'll do everything in my power to make you feel loved, valued, and special.</p></article>
+ </div>
+ <div class="actions"><button class="primary" onclick="showPage('thanks')">Next: a thank you →</button></div>
+</section>
+
+<section id="thanks" class="page">
+ <div class="section-head"><div class="kicker">from the heart</div><h2>A little thank you</h2></div>
+ <div class="letter">
+  <p>You've always stood by me, especially during my lowest moments. I'll always be grateful for that. ❤️</p>
+  <p>Thank you so much for always being there for me. You make me feel like I have someone by my side, someone I can count on. You are one of the best parts of my life, and I honestly can't express how much you mean to me. I love you sooo muchhh! ❤️</p>
+  <p>— Bokya</p>
+ </div>
+ <div class="actions"><button class="primary" onclick="showPage('memories')">Our memories →</button></div>
+</section>
+
+<section id="memories" class="page">
+ <div class="section-head"><div class="kicker">little moments, kept close</div><h2>Our memories</h2><p>Add your favourite pictures here. Choose photos from your device; they stay in this browser preview until you publish the site with the images included.</p></div>
+ <div class="gallery" id="gallery">
+  <div class="photo-slot"><div>♡<small>Memory 01<br>Choose a photo below</small><input type="file" accept="image/*" onchange="loadPhoto(this,0)"></div></div>
+  <div class="photo-slot"><div>✧<small>Memory 02</small><input type="file" accept="image/*" onchange="loadPhoto(this,1)"></div></div>
+  <div class="photo-slot"><div>♡<small>Memory 03</small><input type="file" accept="image/*" onchange="loadPhoto(this,2)"></div></div>
+  <div class="photo-slot"><div>✧<small>Memory 04</small><input type="file" accept="image/*" onchange="loadPhoto(this,3)"></div></div>
+ </div>
+ <p style="text-align:center;color:#a98a99;font-size:.9rem">Before making the site public, check that she's comfortable with these photos being shared.</p>
+ <div class="actions"><button class="primary" onclick="showPage('feelings')">A few more words →</button></div>
+</section>
+
+<section id="feelings" class="page">
+ <div class="section-head"><div class="kicker">something I wanted you to know</div><h2>My feelings</h2></div>
+ <div class="letter">
+  <p>There are so many things I could say, but sometimes words still don't feel enough.</p>
+  <p>You matter to me, and I'm grateful for every conversation, every laugh, and every little moment we've shared. I don't expect you to have all the answers. I just wanted you to know how special you are to me.</p>
+  <p>Whatever your answer may be, I respect you and I want you to feel comfortable being honest with me.</p>
+  <p>— Bokya ♡</p>
+ </div>
+ <div class="actions"><button class="primary" onclick="showPage('question')">There's one last thing…</button></div>
+</section>
+
+<section id="question" class="page">
+ <div class="final-card">
+  <div class="kicker">the last page</div><div class="big-heart">♡</div>
+  <h2>Chiuuu, will you give us a chance?</h2>
+  <p class="sub">You already know how I feel. I wanted to ask you properly, in my own little way. No pressure — take your time, and be honest with me. Whatever you feel, I'll respect it.</p>
+  <div class="actions">
+   <button class="primary" onclick="document.getElementById('answer').textContent='You just made this moment extra special. ❤️ — Bokya'">Yes, let's see where it goes ♡</button>
+   <button class="ghost" onclick="document.getElementById('answer').textContent='Thank you for being honest. I respect your answer, always. ♡'">I need some time</button>
+  </div>
+  <div class="answer" id="answer" aria-live="polite"></div>
+ </div>
+ <div class="actions"><button class="ghost" onclick="showPage('home')">Back to the beginning ↺</button></div>
+</section>
+</main>
+<footer>made with ♡ by Bokya · for Chiuuu</footer>
+<script>
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ const page=document.getElementById(id); if(page){page.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+}
+function loadPhoto(input,index){
+ const file=input.files&&input.files[0]; if(!file)return;
+ const reader=new FileReader();
+ reader.onload=e=>{
+  const slot=document.querySelectorAll('.photo-slot')[index];
+  slot.innerHTML='<img alt="A memory" src="'+e.target.result+'">';
+ };
+ reader.readAsDataURL(file);
+}
+const sprinkles=document.getElementById('sprinkles');
+const symbols=['♡','✧','⋆','·'];
+for(let i=0;i<24;i++){
+ const s=document.createElement('span');s.className='floaty';
+ s.textContent=symbols[i%symbols.length];s.style.left=Math.random()*100+'%';
+ s.style.animationDuration=(10+Math.random()*14)+'s';
+ s.style.animationDelay=(-Math.random()*20)+'s';s.style.fontSize=(12+Math.random()*20)+'px';
+ sprinkles.appendChild(s);
+}
+</script>
+</body>
+</html>
